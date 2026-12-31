@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise – Personal Finance Management Platform</title>
+  <meta name="description" content="SpendWise helps you track expenses, manage budgets, understand spending habits and reach savings goals in Indian Rupees.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Text:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no external requests) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/><path d="M6 6V4h12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11M13 17V7M18 17v-4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 6h13M3 12h13M3 18h9M18 16l2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16l20-6-20-6v5l14 1-14 1z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-card-plus" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION (Figma: Header – NAVIGATION BAR) ============ -->
+<header class="site-header">
+  <nav class="container nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="SpendWise home">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+      <span class="brand-name">SpendWise</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-link" type="button" data-action="login">Login</button>
+      <a class="btn btn-primary btn-sm" href="#workspace">Get Started</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO (Figma: Section – HERO SECTION) ============ -->
+  <section class="hero section--dark" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Built for smart personal finance in India</span>
+        <h1>Take Control of Your Money. Build a Better Financial Future.</h1>
+        <p class="lead">Managing money shouldn't be complicated. SpendWise helps you track expenses, understand your spending habits, manage budgets, and make smarter financial decisions — all in one place.</p>
+        <p class="accent-text">Every rupee matters. Know where your money goes, where you can save, and how you can grow.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#workspace">Get Started for Free <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn-secondary" href="#features">Explore Features</a>
+        </div>
+      </div>
+
+      <article class="preview card-float" aria-label="Dashboard preview">
+        <header class="preview-head">
+          <div class="preview-title">
+            <svg class="icon icon--accent" aria-hidden="true"><use href="#i-sliders"/></svg>
+            <h2 class="h-card"><span id="hero-month">December</span> Overview</h2>
+          </div>
+          <span class="pill pill--accent"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-trend"/></svg><span id="hero-saved-badge">26.2% Saved</span></span>
+        </header>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <p class="kpi-label">Total Monthly Income</p>
+            <p class="kpi-value" id="kpi-income">₹25,000</p>
+            <p class="kpi-note kpi-note--accent">Salary &amp; Freelance</p>
+          </div>
+          <div class="kpi">
+            <p class="kpi-label">Total Monthly Expenses</p>
+            <p class="kpi-value" id="kpi-expense">₹18,450</p>
+            <p class="kpi-note" id="kpi-expense-note">12% lower vs Nov</p>
+          </div>
+          <div class="kpi kpi--accent">
+            <p class="kpi-label">Available Balance</p>
+            <p class="kpi-value" id="kpi-balance">₹6,550</p>
+            <p class="kpi-note">Ready to allocate</p>
+          </div>
+        </div>
+
+        <div class="kpi kpi--wide">
+          <div class="row-between">
+            <p class="kpi-title">Monthly Savings Progress</p>
+            <p class="kpi-note kpi-note--accent" id="hero-savings-label">₹6,550 / ₹8,000 target (82%)</p>
+          </div>
+          <div class="progress progress--dark"><div class="progress__bar" id="hero-savings-bar" style="width:82%"></div></div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="kpi kpi--panel">
+            <div class="row-between">
+              <p class="kpi-title">Income vs Expense</p>
+              <p class="kpi-note" id="hero-quarter">Q4</p>
+            </div>
+            <div class="chart-box chart-box--sm"><canvas id="hero-chart" role="img" aria-label="Income versus expense for the last three months"></canvas></div>
+            <div class="legend-inline">
+              <span><i class="dot dot--income"></i>Income</span>
+              <span><i class="dot dot--expense"></i>Expense</span>
+            </div>
+          </div>
+          <div class="kpi kpi--panel">
+            <p class="kpi-title">Top Categories</p>
+            <ul class="mini-bars" id="hero-categories"></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES (Figma: Section – FEATURES SECTION) ============ -->
+  <section class="section section--light" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-intro">
+        <h2 id="features-title">Everything You Need<br>to Manage Your Money.</h2>
+        <p class="lead lead--light">A smarter way to organise your finances, understand your spending, and stay in control of your financial life.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span><h3>Expense Tracking</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Record daily expenses.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Categorise transactions.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Monitor where your money goes.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>View complete transaction history.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span data-bind="feat-latest-label">Latest: Groceries</span><span class="mono" data-bind="feat-latest-value">-₹840</span></footer>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Income Management</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Track salary and other income sources.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Record additional earnings.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Monitor total monthly income.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span>Monthly Total</span><span class="mono mono--accent" data-bind="feat-income-value">+₹25,000</span></footer>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><h3>Smart Budgeting</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Set monthly spending limits.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Create category-wise budgets.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Monitor budget consumption.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Receive alerts when approaching spending limits.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span data-bind="feat-budget-label">Food &amp; Dining budget</span><span class="status-pill status-pill--warn mono" id="feat-budget-value">78% used</span></footer>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Financial Analytics</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Visualise spending patterns.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Compare monthly income and expenses.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Analyse category-wise spending.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Generate monthly financial reports.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span>Monthly Savings Rate</span><span class="mono mono--accent" data-bind="feat-analytics-value">26.2%</span></footer>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><h3>Savings Goals</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Create personal savings targets.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Track saved amounts.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Monitor goal completion.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>Stay motivated towards financial milestones.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span>Active Milestones</span><span class="mono mono--accent" data-bind="feat-goals-value">3 Goals</span></footer>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-body">
+            <header class="feature-head"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><h3>Transaction History</h3></header>
+            <ul class="check-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>View all income and expenses.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Search transactions.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Filter by category and date.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>Edit or delete transaction records.</li>
+            </ul>
+          </div>
+          <footer class="feature-foot"><span>Instant Search &amp; Filters</span><span class="mono" data-bind="feat-history-value">48 Entries</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINANCIAL INSIGHTS (Figma: Section – FINANCIAL INSIGHTS SECTION) ============ -->
+  <section class="section section--dark" id="financial-insights" aria-labelledby="insights-title">
+    <div class="container">
+      <div class="insights-head">
+        <div class="section-intro section-intro--dark">
+          <h2 id="insights-title">Your Spending Habits, Made Clear.</h2>
+          <p class="lead">Turn everyday transactions into meaningful financial insights. Understand your spending patterns and discover opportunities to save more.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="Choose month">
+          <button type="button" id="toggle-current" data-month-toggle="current" aria-pressed="true">December 2026</button>
+          <button type="button" id="toggle-previous" data-month-toggle="previous" aria-pressed="false">November 2026</button>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="dash-row dash-row--top">
+          <article class="card-dark span-7">
+            <header class="card-head">
+              <div>
+                <h3 class="h-card">Monthly Income vs Expense</h3>
+                <p class="muted small">6-month cashflow comparison in Indian Rupees (₹)</p>
+              </div>
+              <div class="legend-inline">
+                <span><i class="dot dot--income"></i>Income</span>
+                <span><i class="dot dot--expense"></i>Expense</span>
+              </div>
+            </header>
+            <div class="chart-box"><canvas id="chart-six-month" role="img" aria-label="Monthly income versus expense for the last six months"></canvas></div>
+          </article>
+
+          <article class="card-dark span-5">
+            <header class="card-head">
+              <div>
+                <h3 class="h-card">Expense Category Donut</h3>
+                <p class="muted small">Distribution across 6 core categories</p>
+              </div>
+            </header>
+            <div class="donut-wrap">
+              <div class="donut">
+                <div class="chart-box chart-box--donut"><canvas id="chart-donut" role="img" aria-label="Expense distribution by category"></canvas></div>
+                <div class="donut-center">
+                  <span class="muted small">Total</span>
+                  <strong id="donut-total">₹18,450</strong>
+                </div>
+              </div>
+              <ul class="legend-list" id="donut-legend"></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="dash-row dash-row--mid">
+          <article class="card-dark">
+            <header class="card-head card-head--stack">
+              <h3 class="h-card">Weekly Spending Trend</h3>
+              <p class="muted small" id="weekly-note">Steady decline across December</p>
+            </header>
+            <div class="chart-box chart-box--sm"><canvas id="chart-weekly" role="img" aria-label="Weekly spending trend"></canvas></div>
+          </article>
+
+          <article class="card-dark">
+            <header class="card-head card-head--stack">
+              <h3 class="h-card">Monthly Savings Comparison</h3>
+              <p class="muted small">Net retained after expenses</p>
+            </header>
+            <div class="savings-compare">
+              <div>
+                <div class="row-between small">
+                  <span class="muted" id="sav-current-label">December 2026</span>
+                  <span class="accent-text mono" id="sav-current-value">₹6,550</span>
+                </div>
+                <div class="progress progress--dark"><div class="progress__bar" id="sav-current-bar" style="width:82%"></div></div>
+              </div>
+              <div>
+                <div class="row-between small">
+                  <span class="muted" id="sav-previous-label">November 2026</span>
+                  <span class="muted mono" id="sav-previous-value">₹4,050</span>
+                </div>
+                <div class="progress progress--dark"><div class="progress__bar progress__bar--muted" id="sav-previous-bar" style="width:51%"></div></div>
+              </div>
+              <p class="accent-text small" id="sav-diff">+₹2,500 more saved this month</p>
+            </div>
+          </article>
+
+          <article class="card-dark">
+            <header class="card-head card-head--stack">
+              <h3 class="h-card">Category Breakdown</h3>
+            </header>
+            <ul class="breakdown" id="category-breakdown"></ul>
+          </article>
+        </div>
+
+        <div class="insight-row">
+          <div class="insight-card">
+            <svg class="icon icon--accent" aria-hidden="true"><use href="#i-trend-down"/></svg>
+            <p id="insight-1">You spent 12% less this month compared to last month.</p>
+          </div>
+          <div class="insight-card">
+            <svg class="icon icon--accent" aria-hidden="true"><use href="#i-pie"/></svg>
+            <p id="insight-2">Food and Dining accounts for 25% of your expenses.</p>
+          </div>
+          <div class="insight-card">
+            <svg class="icon icon--accent" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <p id="insight-3">You are on track to reach your monthly savings goal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS (Figma: Section – HOW IT WORKS SECTION) ============ -->
+  <section class="section section--white" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-intro">
+        <h2 id="how-title">Managing Your Money Is Now Simpler.</h2>
+        <p class="lead lead--light">Get started in three simple steps and take control of your financial journey.</p>
+      </div>
+      <div class="step-grid">
+        <article class="step">
+          <div class="row-between"><span class="chip">Step 1</span><svg class="icon icon--brand" aria-hidden="true"><use href="#i-user-plus"/></svg></div>
+          <h3>Create Your Account</h3>
+          <p>Sign up for SpendWise and access your personalised financial dashboard.</p>
+        </article>
+        <article class="step">
+          <div class="row-between"><span class="chip">Step 2</span><svg class="icon icon--brand" aria-hidden="true"><use href="#i-card-plus"/></svg></div>
+          <h3>Track Your Money</h3>
+          <p>Add your income and expenses, organise transactions into categories, and create monthly budgets.</p>
+        </article>
+        <article class="step">
+          <div class="row-between"><span class="chip">Step 3</span><svg class="icon icon--brand" aria-hidden="true"><use href="#i-trend"/></svg></div>
+          <h3>Analyse and Improve</h3>
+          <p>Understand your spending patterns, monitor your savings, and make smarter financial decisions.</p>
+        </article>
+      </div>
+      <p class="tagline">Simple actions today lead to better financial habits tomorrow.</p>
+    </div>
+  </section>
+
+  <!-- ============ SAVINGS GOALS (Figma: Section – SAVINGS GOALS SECTION) ============ -->
+  <section class="section section--alt" id="savings" aria-labelledby="savings-title">
+    <div class="container">
+      <div class="section-split">
+        <div class="section-intro">
+          <h2 id="savings-title">Turn Your Financial Goals Into Reality.</h2>
+          <p class="lead lead--light">Whether you're saving for something important or building an emergency fund, SpendWise helps you track your progress.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-action="new-goal">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Start Your Savings Journey
+        </button>
+      </div>
+      <div class="goal-grid" id="goals-showcase"></div>
+      <p class="empty-state" id="goals-showcase-empty" hidden>No savings goals yet. Create one to start tracking your progress.</p>
+    </div>
+  </section>
+
+  <!-- ============ CALL TO ACTION (Figma: Section – CALL TO ACTION SECTION) ============ -->
+  <section class="section section--cta" id="cta" aria-labelledby="cta-title">
+    <div class="container cta-inner">
+      <h2 id="cta-title">Ready to Take Control of Every Rupee?</h2>
+      <p class="lead">Track spending, build budgets and reach your savings goals with a clear view of where your money goes.</p>
+      <a class="btn btn-primary btn-lg" href="#workspace">Get Started <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <p class="muted small">Start in under a minute. Your demo data stays on this device.</p>
+    </div>
+  </section>
+
+  <!-- ============ WORKSPACE (functional app; not a Figma frame, added to deliver the requested functionality) ============ -->
+  <section class="section section--light workspace" id="workspace" aria-labelledby="workspace-title">
+    <div class="container">
+      <header class="section-split section-split--top">
+        <div class="section-intro">
+          <p class="eyebrow">Workspace</p>
+          <h2 id="workspace-title">Manage your money</h2>
+          <p class="lead lead--light">Add income and expenses, set budgets and track savings goals. Data is stored only in this browser until a backend is connected.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-action="reset-demo">Reset demo data</button>
+      </header>
+
+      <div class="stat-grid">
+        <article class="stat"><p class="stat-label">Total income</p><p class="stat-value" id="sum-income">₹0</p><p class="stat-sub">All recorded income</p></article>
+        <article class="stat"><p class="stat-label">Total expenses</p><p class="stat-value" id="sum-expense">₹0</p><p class="stat-sub">All recorded expenses</p></article>
+        <article class="stat stat--accent"><p class="stat-label">Available balance</p><p class="stat-value" id="sum-balance">₹0</p><p class="stat-sub">Total income minus total expenses</p></article>
+        <article class="stat"><p class="stat-label" id="sum-savings-label">Monthly savings</p><p class="stat-value" id="sum-savings">₹0</p><p class="stat-sub">Income minus expenses this month</p></article>
+      </div>
+
+      <form class="target-row" id="target-form" novalidate>
+        <label for="savings-target">Monthly savings target (₹)</label>
+        <input id="savings-target" name="target" type="number" min="0" step="100" inputmode="numeric">
+        <button class="btn btn-secondary btn-sm" type="submit">Save target</button>
+        <p class="field-error" data-error-for="target" hidden></p>
+      </form>
+
+      <div class="workspace-grid">
+        <!-- Transaction form -->
+        <article class="panel">
+          <h3 class="h-panel" id="tx-form-title">Add transaction</h3>
+          <form id="transaction-form" novalidate aria-labelledby="tx-form-title">
+            <fieldset class="field">
+              <legend>Type</legend>
+              <div class="segmented">
+                <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+                <label><input type="radio" name="type" value="income"><span>Income</span></label>
+              </div>
+              <p class="field-error" data-error-for="type" hidden></p>
+            </fieldset>
+            <div class="field">
+              <label for="tx-amount">Amount (₹)</label>
+              <input id="tx-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+              <p class="field-error" data-error-for="amount" hidden></p>
+            </div>
+            <div class="field">
+              <label for="tx-date">Date</label>
+              <input id="tx-date" name="date" type="date" required>
+              <p class="field-error" data-error-for="date" hidden></p>
+            </div>
+            <div class="field">
+              <label for="tx-category">Category</label>
+              <select id="tx-category" name="category" required></select>
+              <p class="field-error" data-error-for="category" hidden></p>
+            </div>
+            <div class="field">
+              <label for="tx-description">Description</label>
+              <input id="tx-description" name="description" type="text" maxlength="80" placeholder="e.g. Groceries, Monthly salary" required>
+              <p class="field-error" data-error-for="description" hidden></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="tx-submit">Add transaction</button>
+              <button class="btn btn-ghost" type="button" id="tx-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Budgets -->
+        <article class="panel">
+          <h3 class="h-panel">Budgets</h3>
+          <p class="muted small">Set a monthly limit per expense category. Progress uses this month's expenses.</p>
+          <form id="budget-form" novalidate class="inline-form">
+            <div class="field">
+              <label for="bud-category">Category</label>
+              <select id="bud-category" name="category" required></select>
+              <p class="field-error" data-error-for="category" hidden></p>
+            </div>
+            <div class="field">
+              <label for="bud-limit">Monthly limit (₹)</label>
+              <input id="bud-limit" name="limit" type="number" min="1" step="1" inputmode="numeric" required>
+              <p class="field-error" data-error-for="limit" hidden></p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="submit">Save budget</button>
+          </form>
+          <ul class="budget-list" id="budget-list"></ul>
+          <p class="empty-state" id="budget-empty" hidden>No budgets yet. Set a monthly limit for a category to start tracking.</p>
+        </article>
+      </div>
+
+      <!-- Transactions -->
+      <article class="panel panel--wide">
+        <div class="row-between panel-head">
+          <h3 class="h-panel">Transaction history</h3>
+          <p class="muted small" id="tx-count"></p>
+        </div>
+        <div class="toolbar">
+          <div class="field field--grow">
+            <label for="tx-search">Search</label>
+            <input id="tx-search" type="search" placeholder="Search description or category">
+          </div>
+          <div class="field">
+            <label for="tx-filter-type">Type</label>
+            <select id="tx-filter-type">
+              <option value="all">All types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-filter-category">Category</label>
+            <select id="tx-filter-category"></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tx-table">
+            <caption class="sr-only">Transactions, newest first</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Description</th>
+                <th scope="col">Category</th>
+                <th scope="col" class="num">Amount</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="tx-empty" hidden></p>
+      </article>
+
+      <!-- Savings goals management -->
+      <article class="panel panel--wide">
+        <div class="row-between panel-head">
+          <h3 class="h-panel">Savings goals</h3>
+          <button class="btn btn-primary btn-sm" type="button" data-action="new-goal">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New goal
+          </button>
+        </div>
+        <ul class="manage-list" id="goal-manage-list"></ul>
+        <p class="empty-state" id="goal-manage-empty" hidden>No goals yet. Create one to track a target amount.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER (Figma: Footer – FOOTER SECTION) ============ -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="SpendWise home">
+          <span class="brand-mark brand-mark--sm"><svg class="icon icon--xs" aria-hidden="true"><use href="#i-trend"/></svg></span>
+          <span class="brand-name">SpendWise</span>
+        </a>
+        <p class="footer-tagline">SpendWise – Spend Smarter. Save Better. Live Better.</p>
+        <p class="muted small">Helping individuals build better financial habits through simple, intelligent, and organised money management.</p>
+      </div>
+      <nav class="footer-col" aria-labelledby="fq-title">
+        <h3 id="fq-title">Quick Links</h3>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#financial-insights">Financial Insights</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="fp-title">
+        <h3 id="fp-title">Product</h3>
+        <ul>
+          <li><a href="#workspace">Expense Tracking</a></li>
+          <li><a href="#workspace">Budget Management</a></li>
+          <li><a href="#financial-insights">Analytics</a></li>
+          <li><a href="#savings">Savings Goals</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="fa-title">
+        <h3 id="fa-title">Account</h3>
+        <ul>
+          <li><button class="link-btn" type="button" data-action="login">Login</button></li>
+          <li><button class="link-btn" type="button" data-action="login">Create Account</button></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-labelledby="fl-title">
+        <h3 id="fl-title">Legal</h3>
+        <ul>
+          <li><button class="link-btn" type="button" data-action="legal">Privacy Policy</button></li>
+          <li><button class="link-btn" type="button" data-action="legal">Terms and Conditions</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="muted small">© 2026 SpendWise. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toasts -->
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<!-- Savings goal dialog -->
+<dialog class="dialog" id="goal-dialog" aria-labelledby="goal-dialog-title">
+  <form id="goal-form" class="dialog-body" novalidate>
+    <h3 class="h-panel" id="goal-dialog-title">New savings goal</h3>
+    <div class="field">
+      <label for="goal-name">Goal name</label>
+      <input id="goal-name" name="name" type="text" maxlength="40" required placeholder="e.g. New laptop">
+      <p class="field-error" data-error-for="name" hidden></p>
+    </div>
+    <div class="field">
+      <label for="goal-target">Target amount (₹)</label>
+      <input id="goal-target" name="target" type="number" min="1" step="1" inputmode="numeric" required>
+      <p class="field-error" data-error-for="target" hidden></p>
+    </div>
+    <div class="field" id="goal-saved-field">
+      <label for="goal-saved">Amount already saved (₹)</label>
+      <input id="goal-saved" name="saved" type="number" min="0" step="1" inputmode="numeric" value="0">
+      <p class="field-error" data-error-for="saved" hidden></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost btn-sm dialog-btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-sm dialog-btn" type="submit">Save goal</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Update saved amount dialog -->
+<dialog class="dialog" id="saved-dialog" aria-labelledby="saved-dialog-title">
+  <form id="saved-form" class="dialog-body" novalidate>
+    <h3 class="h-panel" id="saved-dialog-title">Update saved amount</h3>
+    <p class="muted small" id="saved-goal-name"></p>
+    <div class="field">
+      <label for="saved-amount">Total saved so far (₹)</label>
+      <input id="saved-amount" name="amount" type="number" min="0" step="1" inputmode="numeric" required>
+      <p class="field-error" data-error-for="amount" hidden></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost btn-sm dialog-btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary btn-sm dialog-btn" type="submit">Update</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirmation dialog -->
+<dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="dialog-body">
+    <h3 class="h-panel" id="confirm-title">Are you sure?</h3>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost btn-sm dialog-btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-danger btn-sm dialog-btn" type="button" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

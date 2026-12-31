@@ -396,10 +396,12 @@
         <div class="section-intro">
           <p class="eyebrow">Workspace</p>
           <h2 id="workspace-title">Manage your money</h2>
-          <p class="lead lead--light">Add income and expenses, set budgets and track savings goals. Data is stored only in this browser until a backend is connected.</p>
+          <p class="lead lead--light">Add income and expenses, set budgets and track savings goals. Every record is saved to your Google Sheet through Google Apps Script.</p>
         </div>
-        <button class="btn btn-ghost" type="button" data-action="reset-demo">Reset demo data</button>
+        <button class="btn btn-ghost" type="button" id="demo-btn" data-action="load-demo" hidden>Load demo data</button>
       </header>
+
+      <p class="sync-status sync-status--loading" id="sync-status" role="status">Connecting to Google Sheets…</p>
 
       <div class="stat-grid">
         <article class="stat"><p class="stat-label">Total income</p><p class="stat-value" id="sum-income">₹0</p><p class="stat-sub">All recorded income</p></article>
@@ -457,8 +459,8 @@
 
         <!-- Budgets -->
         <article class="panel">
-          <h3 class="h-panel">Budgets</h3>
-          <p class="muted small">Set a monthly limit per expense category. Progress uses this month's expenses.</p>
+          <h3 class="h-panel" id="budget-heading">Budgets</h3>
+          <p class="muted small">Limits are saved per month in Google Sheets. Progress uses this month's expenses.</p>
           <form id="budget-form" novalidate class="inline-form">
             <div class="field">
               <label for="bud-category">Category</label>
